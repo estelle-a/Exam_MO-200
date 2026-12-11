@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- SPDX-License-Identifier: MIT -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -118,7 +119,7 @@ summary{cursor:pointer;font-weight:bold}
 <div class="row mute"><span id="bestQ"></span><span id="bestB"></span></div>
 <details><summary>How scoring works</summary>Each quiz starts with three lives. Earn 10 XP per correct answer. Streaks of three and six multiply points by two and three. Finish with lives left for bonus XP. Master a card with two consecutive correct answers or mark it Got it. A miss sends it back to review. Each mission earns 25 XP once. Scores are for practice only.</details>
 </div>
-<footer class="mute">Independent MO-200 practice · Excel for Windows · Progress stays in this browser.<br>In Excel 2019, look for Design under Table Tools or Chart Tools.<br><button class="link" id="reset">Reset all progress</button></footer>
+<footer class="mute">Independent MO-200 practice · <a style="color:inherit" href="#license" id="licenseLink">MIT License</a> · Excel for Windows · Progress stays in this browser.<br>In Excel 2019, look for Design under Table Tools or Chart Tools.<br><button class="link" id="reset">Reset all progress</button></footer>
 </section>
 <section id="lab" hidden><div class="row"><button class="link" data-home>Back to home</button><select id="jump" aria-label="Choose mission"></select></div><div class="box" id="work"></div></section>
 <!-- STUDY -->
@@ -451,7 +452,7 @@ document.addEventListener("keydown",e=>{
 const rows=[['Item','Units','Price','Revenue'],['Tote',24,8],['Mug',35,6],['Hoodie',15,30],['Cap',40,10],['Notebook',32,5]];
 const missions=[
 ['Workbooks','Keep the labels visible','Your sales report will grow. Keep row 1 visible as you scroll down, without locking any columns. Which View command should you use?', ['Freeze First Column','Freeze Top Row','Split'],1,'Look under View > Freeze Panes. Choose the option that locks the headings above row 2.','Freeze Top Row keeps the headings in view. In Excel, scroll down to test it.'],
-['Cells and ranges','Flag low stock','Highlight any product with fewer than 20 units sold. Select the Units cell that should turn red.',null,'B4','Compare the values in B2:B6 with 20.','Only the hoodie has fewer than 20 units. In Excel, select B2:B6 and use Home > Conditional Formatting > Highlight Cells Rules > Less Than. Enter 20.'],
+['Cells and ranges','Flag low sales','Highlight any product with fewer than 20 units sold. Select the Units cell that should turn red.',null,'B4','Compare the values in B2:B6 with 20.','Only the hoodie has fewer than 20 units. In Excel, select B2:B6 and use Home > Conditional Formatting > Highlight Cells Rules > Less Than. Enter 20.'],
 ['Tables','Build the sales table','Create a table containing all four columns and every product, including the header row. Enter the range in A1 notation.',null,'A1:D6','Start at the top-left heading. End at the bottom-right cell, even though Revenue is still blank.','Select A1:D6, press Ctrl+T and check My table has headers. Keep it as a table: on the exam, converting it back would undo the task.'],
 ['Formulas','Calculate revenue','In D2, multiply units by price using cell references and the * operator. Write a formula that can be filled down.',null,'=B2*C2','Start with = and multiply the two cells immediately to the left of D2. Both row numbers must change when filled down.','Type the formula in D2. Inside a table, Excel fills it down to D6 automatically; in a normal range, drag the fill handle. If you click the cells instead of typing them, Excel writes =[@Units]*[@Price], which gives the same result. The hoodie earns 450, even though it has the fewest units.'],
 ['Charts','Brief the store manager','Compare revenue by product. Choose a chart with one vertical bar for each item and a baseline of zero.', ['Line','Clustered column','Pie'],1,'Look for vertical columns on a shared scale.','Select A1:A6, hold Ctrl and select D1:D6. Use Insert > Column or Bar Chart > Clustered Column. Add the title Revenue by item and check that Hoodie is highest.']
@@ -471,8 +472,8 @@ $('jump').innerHTML=missions.map(([t],i)=>`<option value="${i}" ${step===i?'sele
 $('work').innerHTML=`<div class="eyebrow">Mission 0${step+1} / 05 · ${tag}</div><h2>${title}</h2><p>${q}</p><div class="sheet" id="sheet">${grid(false)}</div>
 <form id="actions">${options?options.map((o,i)=>`<button class="big alt" type="button" data-answer="${i}">${o}</button>`).join(''):step===1?'<span class="mute">Select a number in column B.</span>':'<input id="entry" autocomplete="off" required aria-label="Your answer" placeholder="'+(step===2?'Enter a range':'Enter a formula')+'"><button class="big">Check answer</button>'}</form>
 <div id="feedback" role="status"></div><details id="clue"><summary>Show a hint</summary>${hint}</details>
-<hr style="border:0;border-top:1px solid var(--line);margin:22px 0 12px"><b>Try it in Excel</b><p class="mute">Download the starter data once. Open it in Excel, save it as an Excel Workbook (.xlsx) and complete the five tasks in order. The trainer checks your answers here. Your workbook stays on your device.</p><a class="link" id="download" download="Campus-Store.csv">Download starter data (.csv)</a>`;
-$('download').href='data:text/csv;charset=utf-8,'+encodeURIComponent(rows.map(r=>r.join(',')).join('\r\n'));
+<hr style="border:0;border-top:1px solid var(--line);margin:22px 0 12px"><b>Try it in Excel</b><p class="mute">Download the starter data once. Open it in Excel. If all values appear in column A, select column A and use Data &gt; Text to Columns &gt; Delimited &gt; Comma &gt; Finish. Save as an Excel Workbook (.xlsx) and complete the five tasks in order. The trainer checks your answers here. Your workbook stays on your device.</p><a class="link" id="download" download="Campus-Store.csv">Download starter data (.csv)</a>`;
+$('download').href='data:text/csv;charset=utf-8,'+encodeURIComponent(rows.map(r=>[...r,...Array(4-r.length).fill('')].join(',')).join('\r\n'));
 function check(value){
 const ok=value===key||step===3&&/^=(\$?B2\*\$?C2|\$?C2\*\$?B2|\[@UNITS\]\*\[@PRICE\]|\[@PRICE\]\*\[@UNITS\])$/.test(value)||step===2&&/^\$?A\$?1:\$?D\$?6$/.test(value);
 if(!ok){$('feedback').style.color='var(--claret)';$('feedback').textContent='Try again. '+hint;return}
@@ -491,5 +492,28 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&P&&!P.done
 home();
 }
 </script>
+<dialog id="license" style="max-width:min(620px,90vw);border:1px solid #ccc;border-radius:16px"><form method="dialog"><button class="link">Close</button></form><pre style="white-space:pre-wrap">MIT License
+
+Copyright (c) 2026 Excel Quest contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></dialog>
+<script>document.getElementById("licenseLink").onclick=e=>{e.preventDefault();document.getElementById("license").showModal()}</script>
 </body>
 </html>
