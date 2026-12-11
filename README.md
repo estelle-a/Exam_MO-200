@@ -2,7 +2,7 @@
 
 A free, game-style trainer for the **MO-200 Microsoft Excel Associate (Office 2019)** exam. It is a single HTML file that runs in any modern browser, on a phone or a computer, with nothing to install.
 
-**Open the trainer:** https://YOUR-USERNAME.github.io/REPO-NAME/
+**Open the trainer:** https://estelle-a.github.io/Exam_MO-200/
 
 ## What's inside
 
